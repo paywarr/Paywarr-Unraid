@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Paywarr templates for Unraid: self-hosted Paymenter with media subscription access management, customer dashboards, statistics and seasonal features. Use GitHub Issues for support and follow the project documentation for installation, updates and backups.</Profile>
+  <Icon>https://raw.githubusercontent.com/paywarr/Paywarr/main/assets/logo.png</Icon>
+  <WebPage>https://github.com/paywarr/Paywarr</WebPage>
+</CommunityApplications>

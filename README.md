@@ -1,7 +1,38 @@
-# Paywarr Unraid
+# Paywarr for Unraid
 
-Staging repository for the Paywarr Unraid Community Applications template. Not ready for CA submission. The existing stable installation remains documented in the [main repository](https://github.com/paywarr/Paywarr). New image references must be verified before publication.
+Official Docker template repository for [Paywarr](https://github.com/paywarr/Paywarr). Community Applications submission is being prepared; this is not yet a catalog approval.
 
-## Staged beta template (not released)
+## Channels
 
-`templates/paywarr-beta.xml` targets `ghcr.io/paywarr/paywarr:beta`, container Paywarr-Beta, port 8096, and `/mnt/user/appdata/paywarr-beta/{var,public,logs}`. SQLite is the default; optional MariaDB uses separate database/user paywarr_beta. Never point it at production database/appdata. This repository remains private and the beta image is not verified or published yet. Do not submit the template to Community Applications until registry pull and actual Unraid installation are validated.
+| Template | Image | Host port | Appdata |
+|---|---|---|---|
+| Paywarr (catalog candidate) | ghcr.io/lolles1911/paywarr:latest | 8095 | /mnt/user/appdata/paywarr |
+| [Paywarr-Dev](examples/paywarr-dev.xml.example) | ghcr.io/paywarr/paywarr:dev | 8097 | /mnt/user/appdata/paywarr-dev |
+| [Paywarr-Beta](examples/paywarr-beta.xml.example) | ghcr.io/paywarr/paywarr:beta | 8096 | /mnt/user/appdata/paywarr-beta |
+
+The initial catalog candidate deliberately retains the existing stable image and persistent paths. Do not switch to the new stable registry until its image and upgrade path have been verified. Dev is publicly pullable for AMD64 as of 2026-12-12; Beta is planned, not yet published. The test templates are opt-in examples, not entries for the initial CA scan. They can be copied to Unraid's templates-user directory with an .xml filename once the corresponding channel is available.
+
+## Install
+
+Until the dedicated template repository is public and the app is approved in CA, follow the [manual stable install guide](https://github.com/paywarr/Paywarr#install). Set APP_URL to the HTTPS shop address and map the web port to a trusted reverse proxy. SQLite is the default. MariaDB is optional; use a separate database/user for each test channel. On first startup, run paywarr-admin from the container console and choose the Admin role.
+
+Never share appdata, the database or production credentials between channels. Keep the matching database, APP_KEY, uploads and previous image for recovery. See the [Docker guide](https://github.com/paywarr/Paywarr/tree/main/docker) and use only content you are authorized to share.
+
+## Support
+
+[Issues](https://github.com/paywarr/Paywarr/issues) for bugs and feature requests. Provide version, Unraid version, database type and redacted logs. Never include secrets or customer data.
+
+## Maintainer release checklist
+
+- [ ] Verify public stable image, digest, AMD64, and clean install/upgrade on an actual Unraid test host.
+- [ ] Verify provider, payment and restore behavior according to the product release gates.
+- [ ] Verify CI, template paths/ports, HTTPS setup, icon and support links.
+- [ ] Make this repository public only after reviewing its contents and intended catalog scope.
+- [ ] Run Validate and Scan at https://ca.unraid.net/submit/new and resolve portal findings.
+- [ ] Submit and await Community Apps approval. Do not list the app as available before approval.
+
+The root license and ca_profile.xml are provided for submission. See the [CA submission requirements](https://ca.unraid.net/submit/help) and [repository XML format](https://ca.unraid.net/submit/help/repository-xml).
+
+## License
+
+[MIT](LICENSE).

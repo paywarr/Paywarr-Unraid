@@ -6,6 +6,7 @@
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
+  <Beta>true</Beta>
   <Support>https://github.com/paywarr/Paywarr/issues</Support>
   <Project>https://github.com/paywarr/Paywarr</Project>
   <Overview>BETA TEST ONLY. Use isolated test accounts, a separate database and appdata. Never share a database or APP_KEY with the stable installation. Paymenter with Paywarr, Paywarr Stats, Paywarr Seasons, Paywarr Theme and Paywarr Admin Theme. Connect directly to Plex, Jellyfin, Emby or Silo and manage media invitations and subscription access. Uses built-in SQLite or your MariaDB. After the first start, run paywarr-admin in the container console, then choose Add a media server on the admin dashboard.</Overview>

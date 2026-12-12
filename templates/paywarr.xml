@@ -3,12 +3,14 @@
   <Name>Paywarr</Name>
   <Repository>ghcr.io/lolles1911/paywarr:latest</Repository>
   <Registry>https://github.com/Lolles1911/paywarr/pkgs/container/paywarr</Registry>
+  <TemplateURL>https://raw.githubusercontent.com/paywarr/Paywarr-Unraid/main/templates/paywarr.xml</TemplateURL>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/paywarr/Paywarr/issues</Support>
   <Project>https://github.com/paywarr/Paywarr</Project>
   <Overview>Paymenter with Paywarr, Paywarr Stats, Paywarr Seasons, Paywarr Theme and Paywarr Admin Theme. Connect directly to Plex, Jellyfin, Emby or Silo and manage media invitations and subscription access. Uses built-in SQLite or your MariaDB. After the first start, run paywarr-admin in the container console, then choose Add a media server on the admin dashboard.</Overview>
+  <Description>Self-hosted subscription and media access management with Paymenter, Paywarr Stats and Paywarr Seasons. Configure HTTPS via a reverse proxy, use the built-in SQLite database or a dedicated MariaDB database, and back up application data and the encryption key before updating. Use only content you may legally share and follow your media server's terms. Development and beta builds are separate test installations.</Description>
   <Category>MediaServer:Other Tools:</Category>
   <WebUI>http://[IP]:[PORT:80]/</WebUI>
   <Icon>https://raw.githubusercontent.com/paywarr/Paywarr/main/assets/logo.png</Icon>
