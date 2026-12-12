@@ -6,11 +6,11 @@ Official Docker template repository for [Paywarr](https://github.com/paywarr/Pay
 
 | Template | Image | Host port | Appdata |
 |---|---|---|---|
-| Paywarr (catalog candidate) | ghcr.io/lolles1911/paywarr:latest | 8095 | /mnt/user/appdata/paywarr |
+| Paywarr (catalog candidate) | ghcr.io/paywarr/paywarr:latest | 8095 | /mnt/user/appdata/paywarr |
 | [Paywarr-Dev](examples/paywarr-dev.xml.example) | ghcr.io/paywarr/paywarr:dev | 8097 | /mnt/user/appdata/paywarr-dev |
 | [Paywarr-Beta](examples/paywarr-beta.xml.example) | ghcr.io/paywarr/paywarr:beta | 8096 | /mnt/user/appdata/paywarr-beta |
 
-The initial catalog candidate deliberately retains the existing stable image and persistent paths. Do not switch to the new stable registry until its image and upgrade path have been verified. Dev is publicly pullable for AMD64 as of 2026-12-12; Beta is planned, not yet published. The test templates are opt-in examples, not entries for the initial CA scan. They can be copied to Unraid's templates-user directory with an .xml filename once the corresponding channel is available.
+The catalog candidate targets the official public 1.0 stable registry while preserving persistent paths. Do not merge this transition or install from the new stable registry until the 1.0.0 image, stable/latest alias digest and upgrade path are verified. Existing legacy users must migrate manually with a tested backup. Dev is publicly pullable for AMD64 as of 2026-12-12; Beta is planned, not yet published. The test templates are opt-in examples, not entries for the initial CA scan. They can be copied to Unraid's templates-user directory with an .xml filename once the corresponding channel is available.
 
 ## Install
 
