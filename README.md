@@ -1,37 +1,49 @@
+<p align="center"><img src="https://raw.githubusercontent.com/paywarr/Paywarr/main/assets/logo.png" alt="Paywarr" width="120"></p>
+
 # Paywarr for Unraid
 
-Official Docker template repository for [Paywarr](https://github.com/paywarr/Paywarr). Community Applications submission is being prepared; this is not yet a catalog approval.
-
-## Channels
-
-| Template | Image | Host port | Appdata |
-|---|---|---|---|
-| Paywarr (catalog candidate) | ghcr.io/lolles1911/paywarr:latest | 8095 | /mnt/user/appdata/paywarr |
-| [Paywarr-Dev](examples/paywarr-dev.xml.example) | ghcr.io/paywarr/paywarr:dev | 8097 | /mnt/user/appdata/paywarr-dev |
-| [Paywarr-Beta](examples/paywarr-beta.xml.example) | ghcr.io/paywarr/paywarr:beta | 8096 | /mnt/user/appdata/paywarr-beta |
-
-The initial catalog candidate deliberately retains the existing stable image and persistent paths. Do not switch to the new stable registry until its image and upgrade path have been verified. Dev is publicly pullable for AMD64 as of 2026-12-12; Beta is planned, not yet published. The test templates are opt-in examples, not entries for the initial CA scan. They can be copied to Unraid's templates-user directory with an .xml filename once the corresponding channel is available.
+The Unraid template for [Paywarr](https://github.com/paywarr/Paywarr): subscriptions for your Plex, Jellyfin, Emby or Silo server, built on Paymenter.
 
 ## Install
 
-Until the dedicated template repository is public and the app is approved in CA, follow the [manual stable install guide](https://github.com/paywarr/Paywarr#install). Set APP_URL to the HTTPS shop address and map the web port to a trusted reverse proxy. SQLite is the default. MariaDB is optional; use a separate database/user for each test channel. On first startup, run paywarr-admin from the container console and choose the Admin role.
+**From Community Applications** (once listed): search for **Paywarr** in the Apps tab and press **Install**.
 
-Never share appdata, the database or production credentials between channels. Keep the matching database, APP_KEY, uploads and previous image for recovery. See the [Docker guide](https://github.com/paywarr/Paywarr/tree/main/docker) and use only content you are authorized to share.
+**By hand**, until then: open the Unraid **Terminal** and run
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/paywarr/Paywarr-Unraid/main/templates/paywarr.xml \
+  -o /boot/config/plugins/dockerMan/templates-user/my-Paywarr.xml
+```
+
+then **Docker → Add Container → Paywarr**.
+
+## First start
+
+1. Set **Address (APP_URL)** to your shop's HTTPS address, e.g. `https://shop.example.com`.
+2. Point your reverse proxy at the **Web port** (default 8095).
+3. Press **Apply**, open the container's **Console** and type `paywarr-admin`.
+
+SQLite is built in. To use MariaDB, fill in **MariaDB host** and the fields under *Show more settings*.
+
+Back up `/mnt/user/appdata/paywarr/var`: it holds your key and the SQLite database.
+
+## Coming from `ghcr.io/lolles1911/paywarr`?
+
+The template now uses the official image `ghcr.io/paywarr/paywarr:stable` with the same appdata paths. Back up your appdata, then change **Repository** in your container to the new image and press **Apply**. See [version history and migration](https://github.com/paywarr/Paywarr/blob/main/docs/public-version-reset.md).
+
+## Test channels
+
+[Paywarr-Dev](examples/paywarr-dev.xml.example) (`:dev`, port 8097) and [Paywarr-Beta](examples/paywarr-beta.xml.example) (`:beta`, port 8096) are opt-in examples for a **separate** test shop. Never share appdata or a database with your real shop.
 
 ## Support
 
-[Issues](https://github.com/paywarr/Paywarr/issues) for bugs and feature requests. Provide version, Unraid version, database type and redacted logs. Never include secrets or customer data.
+[GitHub Issues](https://github.com/paywarr/Paywarr/issues). Include your Paywarr and Unraid version and redacted logs. Never post passwords, keys or customer data.
 
-## Maintainer release checklist
+## Maintainer checklist for Community Applications
 
-- [ ] Verify public stable image, digest, AMD64, and clean install/upgrade on an actual Unraid test host.
-- [ ] Verify provider, payment and restore behavior according to the product release gates.
-- [ ] Verify CI, template paths/ports, HTTPS setup, icon and support links.
-- [ ] Make this repository public only after reviewing its contents and intended catalog scope.
-- [ ] Run Validate and Scan at https://ca.unraid.net/submit/new and resolve portal findings.
-- [ ] Submit and await Community Apps approval. Do not list the app as available before approval.
-
-The root license and ca_profile.xml are provided for submission. See the [CA submission requirements](https://ca.unraid.net/submit/help) and [repository XML format](https://ca.unraid.net/submit/help/repository-xml).
+- [ ] Make this repository public.
+- [ ] Validate and scan at <https://ca.unraid.net/submit/new> and fix what it reports.
+- [ ] Submit, and announce the app only once it is approved.
 
 ## License
 

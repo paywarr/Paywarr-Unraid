@@ -9,7 +9,7 @@ assert (profile.findtext("Profile") or "").strip()
 assert "MIT License" in (root / "LICENSE").read_text()
 assert sorted(p.name for p in (root / "templates").glob("*.xml")) == ["paywarr.xml"]
 cases = [
-    ("templates/paywarr.xml", "Paywarr", "ghcr.io/lolles1911/paywarr:latest", "8095", "paywarr", "paymenter"),
+    ("templates/paywarr.xml", "Paywarr", "ghcr.io/paywarr/paywarr:stable", "8095", "paywarr", "paymenter"),
     ("examples/paywarr-beta.xml.example", "Paywarr-Beta", "ghcr.io/paywarr/paywarr:beta", "8096", "paywarr-beta", "paywarr_beta"),
     ("examples/paywarr-dev.xml.example", "Paywarr-Dev", "ghcr.io/paywarr/paywarr:dev", "8097", "paywarr-dev", "paywarr_dev"),
 ]
